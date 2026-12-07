@@ -1,48 +1,52 @@
-package dataStructures;
+package test;
 
 public class LinkedList<T> {
 	
-	private class Node {
+	class Node {
 		T info;
 		Node next;
 		
 		public Node(T i, Node n) {
-			info = i; next = n;
+			next = n; info = i;
 		}
 	}
+
+	Node first = null;
 	
-	private Node first = null;
 	
-	
-	public void add(int i, T newData) {
+	public void add(T newData) {
 		
 		Node newNode = new Node(newData, null);
 		
-		if (first == null) 
+		if (first == null) {
 			first = newNode;
+		}
 		
 		else {
 			
-			if (i == 0) {
-				newNode.next = first;
-				first = newNode;
-			}
-			else {
+			Node current = first;
+			
+			while (current.next != null) {
 				
-				try {
-					Node current = first;
-					
-					for (int j = 0; j < i-1; j++) 
-						current = current.next;
-					
-					newNode.next = current.next;
-					current.next = newNode;
-				}
-				catch(NullPointerException e) {
-					System.out.println("i is way too big");
-				}
-			}	
+				current = current.next;
+			}
+			
+			current.next = newNode;
 		}
+	}
+	
+	public void remove(int i) {
+		
+	}
+	
+	public T get(int i) {
+		
+		return null;
+	}
+	
+	public int size( ) {
+		
+		return 0;
 	}
 	
 	public String toString() {
@@ -50,36 +54,24 @@ public class LinkedList<T> {
 		String output = "[";
 		
 		Node current = first;
+		
 		while (current != null) {
-			
 			output += current.info + ", ";
 			current = current.next;
 		}
-		return output.substring(0, output.length()-2) + "]";
+		
+		return output.substring(0, output.length() - 2) + "]";
 	}
 	
 	public static void main(String[] args) {
+
+		LinkedList<String> names = new LinkedList<String>();
 		
-		LinkedList<String> tester = new LinkedList<String>();
+		names.add("tommy");
+		names.add("hamed");
+		names.add("jay");
 		
-		tester.add(0, "Tutu");
-		tester.add(1, "Renad");
-		tester.add(0, "Ethan");
-		
-		
-		System.out.println(tester);
+		System.out.println(names);
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
 }
